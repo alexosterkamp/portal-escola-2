@@ -1,0 +1,47 @@
+/* ===== Tokens do Figma (cores + tipografia base) ===== */
+:root{
+  /* Brand (verdes) */
+  --brand-900: #0D4508;
+  --brand-800: #153A11;
+  --brand-700: #0E6924;
+  --brand-600: #419A56;
+  --brand-500: #409955;
+  --brand-100: #D3E6D9;
+
+  /* Neutros */
+  --black: #000000;
+  --white: #FFFFFF;
+  --neutral-800: #222222;
+  --neutral-300: #D9D9D9;
+  --neutral-200: #DDDDDD;
+  --neutral-50:  #F8F9FA;
+
+  /* Mapas usados no style.css */
+  --brand: var(--brand-500);
+  --brand-contrast: var(--white);
+  --bg: var(--neutral-50);
+  --surface: var(--white);
+  --text: var(--neutral-800);
+  --muted: rgba(34,34,34,.72);
+  --border: var(--neutral-200);
+
+  /* Espaçamento & radius */
+  --radius: 12px;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+
+  /* Tipografia (tamanhos) */
+  --fs-h1: 48px;
+  --fs-h2: 32px;
+  --fs-h3: 24px;
+  --fs-body: 16px;
+  --fs-caption: 14px;
+
+  /* Poppins – seção “Resultados” */
+  --fs-result-topic: 32px;
+  --fs-result-text: 24px;
+  --fs-result-caption: 16px;
+}

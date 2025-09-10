@@ -1,0 +1,20 @@
+[
+  {
+    "model": "news.item",
+    "pk": 1,
+    "fields": {
+      "title": "Notícia 1",
+      "published": "2025-09-01",
+      "summary": "Resumo da notícia 1."
+    }
+  },
+  {
+    "model": "news.item",
+    "pk": 2,
+    "fields": {
+      "title": "Notícia 2",
+      "published": "2025-09-05",
+      "summary": "Resumo da notícia 2."
+    }
+  }
+]

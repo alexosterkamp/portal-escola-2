@@ -1,0 +1,23 @@
+{% load static %}
+<header class="site-header">
+  <div class="container header__inner">
+    <a href="{% url 'home' %}" class="brand" aria-label="Início">
+      <img src="{% static 'img/logo.png' %}" alt="Escola do Legislativo - SC" class="brand__logo">
+    </a>
+
+    <button id="menu-button" class="nav__toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">
+      ☰
+    </button>
+
+    {% with path=request.path %}
+    <nav id="main-nav" class="nav" aria-label="Principal">
+      <ul>
+        <li><a class="{% if path|slice:':8' == '/events/' %}is-active{% endif %}" href="{% url 'events:list' %}">Eventos</a></li>
+        <li><a class="{% if path|slice:':6' == '/news/' %}is-active{% endif %}" href="{% url 'news:list' %}">Notícias</a></li>
+        <li><a class="{% if path|slice:':7' == '/about/' %}is-active{% endif %}" href="{% url 'about:page' %}">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    {% endwith %}
+  </div>
+</header>

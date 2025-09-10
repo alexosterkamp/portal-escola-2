@@ -1,0 +1,22 @@
+[
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "Seminário de Atualização: SUS",
+      "date": "2025-10-20",
+      "location": "Florianópolis",
+      "summary": "Atualização para profissionais."
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Fórum Catarinense de Proteção e Bem-Estar",
+      "date": "2025-11-05",
+      "location": "Florianópolis",
+      "summary": "Debates e oficinas."
+    }
+  }
+]

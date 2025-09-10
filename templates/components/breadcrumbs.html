@@ -1,0 +1,14 @@
+<nav class="breadcrumbs" aria-label="Você está aqui">
+  <ol>
+    <li><a href="{% url 'home' %}">Home</a></li>
+    {% if breadcrumbs %}
+      {% for name, url in breadcrumbs %}
+        {% if forloop.last %}
+          <li aria-current="page">{{ name }}</li>
+        {% else %}
+          <li><a href="{{ url }}">{{ name }}</a></li>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </ol>
+</nav>

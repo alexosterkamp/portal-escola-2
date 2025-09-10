@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Home | Escola do Legislativo - SC{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero__inner container">
+    <div class="hero__text">
+      <h1 class="hero__title">
+        ESCOLA DO LEGISLATIVO
+        <span class="hero__subtitle">Deputado Lício Mauro da Silveira</span>
+      </h1>
+      <p class="hero__lead">Produzindo conhecimento em favor da sociedade catarinense.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'events:list' %}">Ver eventos</a>
+        <a class="btn btn--ghost" href="{% url 'news:list' %}">Últimas notícias</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats__grid">
+    <div class="stat">
+      <div class="stat__value">+ XX mil</div>
+      <div class="stat__label">de inscrições em cursos, seminários e eventos</div>
+    </div>
+    <div class="stat">
+      <div class="stat__value">+ XX mil</div>
+      <div class="stat__label">de certificados emitidos somente em 2024</div>
+    </div>
+    <div class="stat">
+      <div class="stat__value">+ XXX</div>
+      <div class="stat__label">cursos disponíveis aos cidadãos</div>
+    </div>
+  </div>
+</section>
+
+<section class="home-sections container">
+  <article class="home-card">
+    <header class="section-head">
+      <h2>Notícias</h2>
+      <a class="link-more" href="{% url 'news:list' %}">ver todas</a>
+    </header>
+    <ul class="cards cards--news">
+      <li class="card">
+        <h3 class="card__title"><a href="{% url 'news:list' %}">Notícia 1</a></h3>
+        <p class="card__summary">Resumo da notícia 1.</p>
+      </li>
+      <li class="card">
+        <h3 class="card__title"><a href="{% url 'news:list' %}">Notícia 2</a></h3>
+        <p class="card__summary">Resumo da notícia 2.</p>
+      </li>
+      <li class="card">
+        <h3 class="card__title"><a href="{% url 'news:list' %}">Notícia 3</a></h3>
+        <p class="card__summary">Resumo da notícia 3.</p>
+      </li>
+    </ul>
+  </article>
+
+  <article class="home-card">
+    <header class="section-head">
+      <h2>Destaque Eventos</h2>
+      <a class="link-more" href="{% url 'events:list' %}">ver agenda</a>
+    </header>
+    <ul class="cards cards--events">
+      <li class="card">
+        <h3 class="card__title">Seminário de Atualização: Atuação no Sistema Único de Saúde</h3>
+        <p class="card__meta">20/10/2025 · Florianópolis</p>
+      </li>
+      <li class="card">
+        <h3 class="card__title">Fórum Catarinense de Proteção e Bem-Estar</h3>
+        <p class="card__meta">05/11/2025 · Florianópolis</p>
+      </li>
+    </ul>
+  </article>
+</section>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#003A6F"/>
+  <title>{% block title %}Escola do Legislativo - SC{% endblock %}</title>
+  
+  <link rel="icon" href="{% static 'img/favicon.png' %}">
+
+  <!-- Fontes locais (self-host) -->
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Pular para o conteúdo</a>
+
+  {% include "partials/_navbar.html" %}
+
+  <main id="content" class="container">
+    {% block breadcrumbs %}{% if breadcrumbs %}{% include "components/breadcrumbs.html" %}{% endif %}{% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/_footer.html" %}
+
+  <!-- Banner de cookies (LGPD) -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+    <div class="cookie-banner__body">
+      <p>
+        Usamos cookies necessários para operar o portal e coletamos métricas de uso de forma agregada.
+        Consulte a <a href="{% url 'privacy' %}">Política de Privacidade</a>.
+      </p>
+      <button id="cookie-accept" class="btn btn--primary">Aceitar</button>
+    </div>
+  </div>
+
+  <script>
+    // Toggle menu mobile (acessível)
+    (function () {
+      const btn = document.getElementById('menu-button');
+      const nav = document.getElementById('main-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', () => {
+          const opened = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        });
+      }
+    })();
+
+    // Cookie banner
+    (function() {
+      const banner = document.getElementById('cookie-banner');
+      const btn = document.getElementById('cookie-accept');
+      const ok = localStorage.getItem('cookie_consent_ok');
+      if (!ok) banner.hidden = false;
+
+      function getCookie(name) {
+        const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+        return m ? m.pop() : '';
+      }
+      btn?.addEventListener('click', async function () {
+        try {
+          const resp = await fetch("{% url 'cookie-consent' %}", {
+            method: "POST",
+            headers: {"Content-Type": "application/json","X-CSRFToken": getCookie('csrftoken')},
+            body: JSON.stringify({ consent: true })
+          });
+          if (resp.ok) {
+            localStorage.setItem('cookie_consent_ok', '1');
+            banner.hidden = true;
+          }
+        } catch (e) { console.error(e); }
+      });
+    })();
+  </script>
+</body>
+</html>
