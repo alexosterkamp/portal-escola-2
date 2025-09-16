@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite3
+
+# Segredos
+.env
+.env.*
+
+# Ambiente/IDE
+/venv/
+.vscode/
+.idea/
+.DS_Store
+
+# Estáticos gerados
+staticfiles/
+media/
+
+# Node (se houver)
+node_modules/
+dist/
+build/
