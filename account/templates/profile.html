@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+    <h4 class="text-muted mb-4">Bem-vindo, {{ request.user.name }}!</h4>
+
+    <section class="bg-light d-flex flex-column min-vh-100">
+        <h3 class="text-center mb-4">PERFIL DO USUÁRIO</h3>
+
+        <div class="container flex-grow-1">
+            <div class="mx-auto bg-white rounded shadow-sm p-4" style="max-width: 800px;">
+        
+                <form method="post" novalidate>
+                    {% csrf_token %}
+        
+                    {% for field in form.visible_fields %}
+                        <div class="mb-3">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success px-4">SALVAR ALTERAÇÕES</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#passwordModal">
+                        ALTERAR SENHA
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="modal fade" id="passwordModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="passwordModalLabel">ALTERAR SENHA</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="post" action="{% url 'change_password' %}">
+                    {% csrf_token %}
+                    {{ password_form.non_field_errors }}
+                    <div class="modal-body">
+                      <div class="mb-3">
+                        {{ password_form.old_password.label_tag }}
+                        {{ password_form.old_password }}
+                        {% for error in password_form.old_password.errors %}
+                          <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                      </div>
+                      <div class="mb-3">
+                        {{ password_form.new_password1.label_tag }}
+                        {{ password_form.new_password1 }}
+                        {% for error in password_form.new_password1.errors %}
+                          <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                      </div>
+                      <div class="mb-3">
+                        {{ password_form.new_password2.label_tag }}
+                        {{ password_form.new_password2 }}
+                        {% for error in password_form.new_password2.errors %}
+                          <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="submit" class="btn btn-success">SALVAR SENHA</button>
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">CANCELAR</button>
+                    </div>
+                  </form>
+                  
+              </div>
+            </div>
+          </div>
+
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+
+  {% if profile_config %}
+    {{ profile_config|json_script:"profile-config" }}
+  {% else %}
+    <script type="application/json" id="profile-config">
+      {}
+    </script>
+  {% endif %}
+
+  <script src="{% static 'js/profile.js' %}" type="text/javascript"></script>
+
+{% endblock %}

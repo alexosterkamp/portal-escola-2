@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if request.user.is_authenticated %}
+    <h4 class="text-muted mb-4">Bem-vindo, {{ request.user.name }}!</h4>
+    {% else %}
+    <h4 class="text-muted mb-4">Bem-vindo! Entre na sua conta para inscrever-se!</h4>
+    {% endif %}
+
+    <section class="container">
+        <h1 class="display-3 text-center text-danger">403</h1>
+        <h3 class="text-center mb-4">PERMISSÃO PROIBIDA</h3>
+
+        <p class="text-center text-muted fst-italic">Ops! Você não tem permissão para acessar esta página. Tente novamente!</p>
+
+        <div class="text-center mt-3">
+            <a href="{% url 'home' %}" class="text-success text-decoration-none">INÍCIO</a>
+          </div>
+    </section>
+{% endblock %}

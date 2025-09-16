@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ page_title }} - Escola do Legislativo{% endblock %}
+{% block content %}
+
+{# Seção Principal - Sobre a Escola #}
+<section id="sobre-escola" aria-labelledby="sobre-heading" class="mb-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 id="sobre-heading" class="h2 fw-bold text-success-dark mb-4">
+        Escola do Legislativo<br>
+        <small class="text-muted fs-4">Deputado Lício Mauro da Silveira</small>
+      </h1>
+      
+      <div class="row align-items-center mb-4">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <img src="{% static 'img/about/fachada-adminparasobreescola.jpg' %}" alt="Fachada da Escola do Legislativo" class="img-fluid rounded shadow-sm">
+        </div>
+        <div class="col-md-8">
+          <div class="lead">
+            <p>A Escola do Legislativo Deputado Lício Mauro da Silveira é responsável pelas ações pedagógicas da Assembleia Legislativa do Estado de Santa Catarina (Alesc). Criada a partir da Resolução DP n° 072, de 19 de dezembro de 2000, encontra-se, dentro do organograma da Alesc, diretamente subordinada à Chefia de Gabinete da Presidência (Resolução nº 001, de 2006), sob a gestão, desde 2015, da Diretoria-Geral (Ato da Presidência 002).</p>
+            
+            <p>Trata-se de um espaço de qualificação profissional, reflexão democrática, formação política e cidadã, pesquisa e difusão de conhecimentos sobre o Poder Legislativo em Santa Catarina.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Seção Missão, Visão e Valores #}
+<section id="missao-visao-valores" class="mb-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-success">
+        <div class="card-header bg-success text-white">
+          <h2 class="h5 mb-0 fw-bold">Visão</h2>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Ser referência estadual pela atuação na formação legislativa, política, cidadã e profissional.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card h-100 border-success">
+        <div class="card-header bg-success text-white">
+          <h2 class="h5 mb-0 fw-bold">Missão</h2>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Contribuir para o fortalecimento do Poder Legislativo Catarinense, propiciando formação política e legislativa, educação para a democracia e qualificação profissional.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card h-100 border-success">
+        <div class="card-header bg-success text-white">
+          <h2 class="h5 mb-0 fw-bold">Propósito</h2>
+        </div>
+        <div class="card-body">
+          <p class="card-text">Construir e disseminar conhecimentos para fomentar a cidadania e fortalecer a democracia, aproximando Parlamento e sociedade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Seção Valores #}
+<section id="valores" class="mb-5">
+  <h2 class="h3 fw-bold text-success-dark mb-3">Nossos Valores</h2>
+  <div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center p-3 bg-light rounded">
+        <i class="bi bi-check-circle-fill text-success me-3 fs-4"></i>
+        <span>Democracia e equidade</span>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center p-3 bg-light rounded">
+        <i class="bi bi-people-fill text-success me-3 fs-4"></i>
+        <span>Inclusão e respeito à diversidade e pluralidade</span>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center p-3 bg-light rounded">
+        <i class="bi bi-heart-fill text-success me-3 fs-4"></i>
+        <span>Valorização das pessoas</span>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center p-3 bg-light rounded">
+        <i class="bi bi-tree-fill text-success me-3 fs-4"></i>
+        <span>Responsabilidade socioambiental</span>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center p-3 bg-light rounded">
+        <i class="bi bi-shield-check text-success me-3 fs-4"></i>
+        <span>Atuação ética e transparente</span>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center p-3 bg-light rounded">
+        <i class="bi bi-mortarboard-fill text-success me-3 fs-4"></i>
+        <span>Educação cidadã</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Seção Direção #}
+<section id="direcao" class="mb-5">
+  <h2 class="h3 fw-bold text-success-dark mb-4">Direção</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <img src="{% static 'img/about/dep_julio_presidente_alesc.jpg' %}" alt="Deputado Julio Garcia" class="img-fluid director-img mb-3">
+          <h3 class="h5 fw-bold">Deputado Julio Garcia</h3>
+          <p class="text-muted small mb-0">Presidente da Assembleia Legislativa do Estado de Santa Catarina</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <img src="{% static 'img/about/dep_mauro_presidente_escola.jpg' %}" alt="Deputado Mauro De Nadal" class="img-fluid director-img mb-3">
+          <h3 class="h5 fw-bold">Deputado Mauro De Nadal</h3>
+          <p class="text-muted small mb-0">Presidente da Escola do Legislativo Deputado Lício Mauro da Silveira</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          <img src="{% static 'img/about/alexandre_diretor.jpg' %}" alt="Alexandre Fagundes" class="img-fluid director-img mb-3">
+          <h3 class="h5 fw-bold">Alexandre Fagundes</h3>
+          <p class="text-muted small mb-0">Diretor da Escola do Legislativo Deputado Lício Mauro da Silveira</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Seção Inserção Regional #}
+<section id="insercao-regional" class="mb-5">
+  <h2 class="h3 fw-bold text-success-dark mb-3">Inserção Regional</h2>
+  <div class="row">
+    <div class="col-lg-8">
+      <p>Segundo o Instituto Brasileiro de Geografia e Estatística (IBGE), Santa Catarina destaca-se entre os estados da Região Sul pelo maior crescimento, 15,35%, passando de IDHM Médio (0,674), no ano de 2000, para Alto (0,774), em 2010. Detentor da maior expectativa de vida do Brasil, nosso estado possui, ainda, o maior Produto Interno Bruto Industrial per capita.</p>
+      
+      <p>Com uma área de 95.730,684 Km² e diante da estimativa do IBGE, para 2020, de 7.252.502 habitantes, o estado de Santa Catarina tornou-se uma região economicamente ativa, com índices de qualidade de vida entre os melhores do país e apontado como um local de novas oportunidades para as sociedades brasileira e estrangeira que escolhem este destino para viver, um dos mais prósperos tanto para o lazer como para o trabalho.</p>
+      
+      <p>É nesse contexto que a Escola do Legislativo atua, permeada pelo compromisso de desenvolver a cidadania e estimular a visão crítica reflexiva da realidade, evidenciando sempre a formação voltada para o conjunto da sociedade.</p>
+    </div>
+    <div class="col-lg-4">
+      <div class="bg-success-subtle p-4 rounded">
+        <h3 class="h5 fw-bold text-success-dark mb-3">Santa Catarina em números</h3>
+        <ul class="list-unstyled">
+          <li class="mb-2"><strong>Área:</strong> 95.730,684 Km²</li>
+          <li class="mb-2"><strong>População estimada (2020):</strong> 7.252.502 habitantes</li>
+          <li class="mb-2"><strong>IDHM (2010):</strong> 0,774 (Alto)</li>
+          <li class="mb-2"><strong>Crescimento IDHM:</strong> 15,35%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== Seção de Informações (full-bleed) ===== #}
+<section id="informacoes" class="info full-bleed mt-4 py-2 py-md-3" aria-labelledby="info-heading">
+  <div class="container">
+    <h2 id="info-heading" class="h4 fw-bold text-success-dark mb-3">Informações de Contato</h2>
+    <dl class="info__list mb-0">
+      <div class="info__row">
+        <dt>Endereço:</dt>
+        <dd><address class="mb-0">Av. Mauro Ramos, 300, 1º andar</address></dd>
+      </div>
+      <div class="info__row">
+        <dt>Contato:</dt>
+        <dd><a href="tel:+554832212828">(48) 3221-2828</a></dd>
+      </div>
+      <div class="info__row">
+        <dt>E-mail:</dt>
+        <dd><a href="mailto:escoladolegislativo@alesc.sc.gov.br">escoladolegislativo@alesc.sc.gov.br</a></dd>
+      </div>
+      <div class="info__row">
+        <dt>Horário de Atendimento:</dt>
+        <dd>de segunda-feira a sexta-feira: das 7h às 19h</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+{% endblock %}

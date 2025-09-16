@@ -1,0 +1,17 @@
+.event-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    background-color: #f7fafc;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+strong {
+    font-size: 1.1em;
+}

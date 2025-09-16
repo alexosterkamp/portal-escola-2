@@ -1,0 +1,13 @@
+#reader {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .list-group-item-danger {
+    font-weight: bold;
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+  }
+  

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # /news/views.py
 from django.views.generic import TemplateView
 
@@ -8,3 +9,8 @@ class NewsListView(TemplateView):
         ctx = super().get_context_data(**kwargs)
         ctx["breadcrumbs"] = [("Notícias", "")]
         return ctx
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> 28da568 (versão 2)

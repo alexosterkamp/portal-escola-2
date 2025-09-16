@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Landing Page - Meu Site{% endblock %}
+{% block content %}
+{# Seção de Notícias #}
+<section id="noticias" aria-labelledby="noticias-heading" class="mb-4">
+  <h2 id="noticias-heading" class="h4 fw-bold text-success-dark mb-3">Notícias</h2>
+
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    {% for item in news %}
+      <div class="col">
+        <article class="card h-100 shadow-sm">
+          {% if item.image %}
+            <img
+              src="{{ item.image.url }}"
+              class="card-img-top"
+              alt="{{ item.title|default:'Notícia' }}"
+              loading="lazy">
+          {% else %}
+            <div class="card-img-top news-fallback-img bg-light d-flex align-items-center justify-content-center rounded-top">
+              <span class="text-muted small">Sem imagem</span>
+            </div>
+          {% endif %}
+
+          <div class="card-body">
+            <h3 class="h6 card-title mb-1 lh-sm">{{ item.title }}</h3>
+            {% if item.summary %}
+              <p class="card-text small text-muted mb-0 news-text">
+                {{ item.summary|truncatechars:120 }}
+              </p>
+            {% endif %}
+          </div>
+
+          {% if item.url %}
+            <div class="card-footer bg-white border-0 pt-0">
+              <a
+                href="{{ item.url }}"
+                class="stretched-link"
+                target="_blank"
+                rel="noopener"
+                aria-label="Abrir notícia: {{ item.title }}">
+                Ler mais
+              </a>
+            </div>
+          {% endif %}
+        </article>
+      </div>
+    {% empty %}
+      <div class="col">
+        <p class="text-muted mb-0">Nenhuma notícia cadastrada até o momento.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  {# Botão "+ Notícias" abaixo dos cards #}
+  <div class="mt-3 text-end">
+    <a
+      href="https://agenciaal.alesc.sc.gov.br/index.php/noticias/C23"
+      class="btn btn-outline-success px-3"
+      target="_blank" rel="noopener noreferrer"
+      aria-label="Abrir lista de notícias da Agência AL em nova aba">+ Notícias</a>
+  </div>
+
+</section>
+
+{# ===== Seção de indicadores (stats) ===== #}
+<section id="impacto" class="stats py-5 mt-4" aria-labelledby="impacto-heading">
+  <div class="container">
+    <h2 id="impacto-heading"
+        class="text-center fw-semibold text-success-dark mb-4">
+      Produzindo conhecimento em<br class="d-none d-md-inline">
+      favor da sociedade catarinense:
+    </h2>
+
+    <div class="stats__grid">
+      <article class="stat">
+        <div class="stat__value">+ XX mil</div>
+        <div class="stat__label">de inscrições em cursos, seminários e eventos</div>
+      </article>
+      <article class="stat">
+        <div class="stat__value">+ XX mil</div>
+        <div class="stat__label">de certificados emitidos somente em 2024</div>
+      </article>
+      <article class="stat">
+        <div class="stat__value">+ XXX</div>
+        <div class="stat__label">cursos disponíveis aos cidadãos</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# ===== Seção de Informações (full-bleed) ===== #}
+<section id="informacoes" class="info full-bleed mt-4 py-2 py-md-3" aria-labelledby="info-heading">
+  <div class="container">
+    <h2 id="info-heading" class="h4 fw-bold text-success-dark mb-3">Informações</h2>
+    <dl class="info__list mb-0">
+      <div class="info__row">
+        <dt>Endereço:</dt>
+        <dd><address class="mb-0">Av. Mauro Ramos, 300, 1º andar</address></dd>
+      </div>
+      <div class="info__row">
+        <dt>Contato:</dt>
+        <dd><a href="tel:+554832212828">(48) 3221-2828</a></dd>
+      </div>
+      <div class="info__row">
+        <dt>E-mail:</dt>
+        <dd><a href="mailto:escoladolegislativo@alesc.sc.gov.br">escoladolegislativo@alesc.sc.gov.br</a></dd>
+      </div>
+      <div class="info__row">
+        <dt>Horário de Atendimento:</dt>
+        <dd>de segunda-feira a sexta-feira: das 7h às 19h</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+{% endblock %}

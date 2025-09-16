@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if request.user.is_authenticated %}
+    <h4 class="text-muted mb-4">Bem-vindo, {{ request.user.name }}!</h4>
+    {% else %}
+    <h4 class="text-muted mb-4">Bem-vindo! Entre na sua conta para inscrever-se!</h4>
+    {% endif %}
+
+    <section class="bg-light d-flex align-items-center justify-content-center">
+
+        <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+            <h2 class="text-center mb-4">Portal da Escola</h2>
+
+				<div class="text-center mb-3">
+					<h4 class="pb-3">Recuperação de Senha</h4>
+
+					{% if validlink %}
+					<form method="post">
+						{% csrf_token %}
+		
+						{% for field in form.visible_fields %}
+							<div class="mb-3">
+								{{ field.label_tag }}
+								{{ field }}
+								{% for error in field.errors %}
+									<div class="text-danger small">{{ error }}</div>
+								{% endfor %}
+							</div>
+						{% endfor %}
+
+						<button type="submit" class="btn btn-success w-100">REDEFINIR SENHA</button>
+					</form>
+
+					<div class="text-center mt-3">
+						<a href="{% url 'home' %}" class="text-danger text-decoration-none">CANCELAR</a>
+					</div>
+
+					{% else %}
+					<h7 class="text-muted">Este endereço expirou ou já foi utilizado!</h7>
+
+					<div class="text-center mt-3">
+						<a href="{% url 'password_reset' %}" class="text-danger text-decoration-none">Solicitar Novamente</a>
+					</div>
+
+					<div class="text-center mt-3">
+						<a href="{% url 'home' %}" class="text-success text-decoration-none">INÍCIO</a>
+					</div>
+
+					{% endif %}
+
+				</div>
+                
+        </div>
+    </section>
+{% endblock %}

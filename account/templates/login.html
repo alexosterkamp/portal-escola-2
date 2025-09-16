@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if request.user.is_authenticated %}
+    <h4 class="text-muted mb-4">Bem-vindo, {{ request.user.name }}!</h4>
+    {% else %}
+    <h4 class="text-muted mb-4">Bem-vindo! Entre na sua conta para inscrever-se!</h4>
+    {% endif %}
+
+    <section class="bg-light d-flex align-items-center justify-content-center">
+
+        <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+            <h2 class="text-center mb-4">Portal da Escola</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form.visible_fields %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            
+                <button type="submit" class="btn btn-success w-100">ENTRAR</button>
+            </form>
+    
+            <div class="text-center mt-3">
+                <a href="{% url 'password_reset' %}?next={{ request.GET.next|urlencode }}" class="text-danger text-decoration-none">Recuperar Senha</a>
+            </div>
+    
+            <div class="text-center mt-3">
+                <p class="mb-0">Ainda não possui acesso? <a href="{% url 'register' %}?next={{ request.GET.next|urlencode }}" class="text-primary">Registre-se aqui!</a></p>
+            </div>
+            
+        </div>
+    </section>
+{% endblock %}

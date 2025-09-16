@@ -1,0 +1,24 @@
+.table-list{
+   border-radius: 10px;
+   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+   overflow: hidden;
+}
+
+.table-list tr:hover td{
+    background-color: #f7fafc;
+}
+
+.table-list th td{
+    padding: 5px;
+   
+}
+
+@media print {
+    .col-qr,
+    button,
+    .btn,
+    a.btn,
+    input[type="text"] {
+    display: none !important;
+    }
+}

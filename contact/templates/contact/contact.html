@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ page_title }} - Escola do Legislativo{% endblock %}
+{% block content %}
+
+{# Seção Principal - Contato #}
+<section id="contato" aria-labelledby="contato-heading" class="mb-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 id="contato-heading" class="h2 fw-bold text-success-dark mb-4">
+        Entre em Contato
+        <small class="text-muted fs-4 d-block">Escola do Legislativo Deputado Lício Mauro da Silveira</small>
+      </h1>
+      
+      <div class="lead mb-4">
+        <p>Estamos aqui para atendê-lo! Utilize o formulário abaixo para enviar sua mensagem, dúvida ou sugestão. Nossa equipe retornará o contato o mais breve possível.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Seção do Formulário de Contato #}
+<section id="formulario-contato" class="mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+      {# Exibir mensagens de sucesso ou erro #}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <h2 class="h5 mb-0 fw-bold">Formulário de Contato</h2>
+        </div>
+        <div class="card-body">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">
+                  {{ form.name.label }} <span class="text-danger">*</span>
+                </label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                  <div class="text-danger small mt-1">
+                    {% for error in form.name.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold">
+                  {{ form.email.label }} <span class="text-danger">*</span>
+                </label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                  <div class="text-danger small mt-1">
+                    {% for error in form.email.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="{{ form.phone.id_for_label }}" class="form-label fw-semibold">
+                  {{ form.phone.label }}
+                </label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                  <div class="text-danger small mt-1">
+                    {% for error in form.phone.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <div class="col-md-6 mb-3">
+                <label for="{{ form.subject.id_for_label }}" class="form-label fw-semibold">
+                  {{ form.subject.label }} <span class="text-danger">*</span>
+                </label>
+                {{ form.subject }}
+                {% if form.subject.errors %}
+                  <div class="text-danger small mt-1">
+                    {% for error in form.subject.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold">
+                {{ form.message.label }} <span class="text-danger">*</span>
+              </label>
+              {{ form.message }}
+              {% if form.message.errors %}
+                <div class="text-danger small mt-1">
+                  {% for error in form.message.errors %}
+                    {{ error }}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="submit" class="btn btn-success btn-lg px-4">
+                <i class="bi bi-envelope me-2"></i>Enviar Mensagem
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== Seção de Informações (full-bleed) ===== #}
+<section id="informacoes" class="info full-bleed mt-4 py-2 py-md-3" aria-labelledby="info-heading">
+  <div class="container">
+    <h2 id="info-heading" class="h4 fw-bold text-success-dark mb-3">Outras Formas de Contato</h2>
+    <dl class="info__list mb-0">
+      <div class="info__row">
+        <dt>Endereço:</dt>
+        <dd><address class="mb-0">Av. Mauro Ramos, 300, 1º andar</address></dd>
+      </div>
+      <div class="info__row">
+        <dt>Contato:</dt>
+        <dd><a href="tel:+554832212828">(48) 3221-2828</a></dd>
+      </div>
+      <div class="info__row">
+        <dt>E-mail:</dt>
+        <dd><a href="mailto:escoladolegislativo@alesc.sc.gov.br">escoladolegislativo@alesc.sc.gov.br</a></dd>
+      </div>
+      <div class="info__row">
+        <dt>Horário de Atendimento:</dt>
+        <dd>de segunda-feira a sexta-feira: das 7h às 19h</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+{% endblock %}

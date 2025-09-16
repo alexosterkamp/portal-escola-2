@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.navbar .btn-outline-light {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+.navbar .btn-outline-light:focus {
+    box-shadow: none;
+}
+
+.navbar-color {
+    background-color: #409955 !important;
+}
+
+.footer-green {
+    background-color: #409955 !important;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background-color: #f7fafc;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}

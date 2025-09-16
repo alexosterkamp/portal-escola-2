@@ -1,0 +1,10 @@
+Prezado (a) {{ user.name }},
+
+Uma requisição para recuperar a senha da sua conta em {{ site_name }} foi realizada.
+Para redefinir a sua senha, basta clicar no endereço abaixo:
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Caso não tenha sido você que requisitou este e-mail, basta ignorar!
+
+{{ site_name }}
