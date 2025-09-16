@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portal da Escola do Legislativo — SC</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img class="logo" src="./assets/logo.png" alt="Logo Escola do Legislativo" />
+      <nav class="nav">
+        <a href="#" aria-current="page">Início</a>
+        <a href="https://eventos-escola.alesc.sc.gov.br/" target="_blank" rel="noopener">Eventos</a>
+        <a href="#" id="news">Notícias</a>
+        <a href="#" id="about">Sobre</a>
+        <a href="#" id="contact">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="container">
+      <h1>Portal Escola do Legislativo — SC</h1>
+      <p>Bem-vindo! Esta é a landing publicada via Vercel. O backend Django pode ser conectado por API quando estiver online.</p>
+      <a class="cta" href="mailto:escola@alesc.sc.gov.br">Fale conosco</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; <span id="year"></span> Escola do Legislativo — ALESC</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
